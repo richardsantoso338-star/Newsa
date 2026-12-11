@@ -23,3 +23,11 @@ Pixel Worlds & VFX subsystems in this Android application incorporate structural
 - **License:** MIT License
 - **Attribution:** Copyright (c) shivas1432 / Animated-DesignsP1 contributors
 - **Scope in app:** Native Jetpack Compose behavioural interaction utilities (`InteractionPatterns`: scroll reveal stagger, whole-pixel press offset, deterministic glitch jitter, staged loading cells, snapped slider steps, and toggle position curves). No HTML, CSS, or JavaScript is bundled.
+
+## 4. pixelfx rendered sheets (`assets/avengers/fx/`)
+- **License:** MIT (rendered samples generated and verified under `docs/avengers-research/samples/`)
+- **Scope in app:** `portal`, `disintegrate`, `arcane-beam`, `chain-lightning`, and `shield-block` sprite sheets (PNG + Aseprite JSON) loaded by `AvengersSheetLoader.loadFx`. Sheets are copied verbatim; no source asset is modified at runtime.
+
+## 5. PixelForge sample sheet (`assets/avengers/hero/testhero_sheet`)
+- **License:** MIT (Agent Skill PixelForge sample, `docs/avengers-research/samples/character/`)
+- **Scope in app:** Reference hero sheet (64x64, 4x4 grid) used to validate the manifest-driven `AvengersSheetLoader.loadCharacter` format (cell/pivot/footBaseline/actions). It is a test/sample asset, not a shipped character.
