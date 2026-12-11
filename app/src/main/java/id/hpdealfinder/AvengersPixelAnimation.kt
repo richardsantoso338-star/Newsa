@@ -313,7 +313,7 @@ private val HERO_VFX: Map<Int, HeroVfxSpec> = mapOf(
         listOf(VfxLayer.TRAIL, VfxLayer.DUST), 18, -14, true),
     3 to HeroVfxSpec( // Doctor Strange — sihir violet/orange mistis, portal
         intArrayOf(0xFFB46CFF.toInt(), 0xFFFF8C3C.toInt(), 0xFFFFE9A8.toInt()),
-        listOf(VfxLayer.CHARGE, VfxLayer.GLOW, VfxLayer.SPARK), 24, -22, false),
+        listOf(VfxLayer.PORTAL, VfxLayer.CHARGE, VfxLayer.GLOW, VfxLayer.SPARK), 24, -22, false),
     4 to HeroVfxSpec( // Spider-Man — jaring putih + impact
         intArrayOf(0xFFFFFFFF.toInt(), 0xFFD6DCE8.toInt(), 0xFFFF6B6B.toInt()),
         listOf(VfxLayer.TRAIL, VfxLayer.IMPACT, VfxLayer.SPARK), 16, -16, true),
@@ -325,10 +325,10 @@ private val HERO_VFX: Map<Int, HeroVfxSpec> = mapOf(
         listOf(VfxLayer.TRAIL, VfxLayer.SPARK, VfxLayer.IMPACT), 14, -12, true),
     7 to HeroVfxSpec( // Scarlet Witch — Chaos Magic merah/pink
         intArrayOf(0xFFFF3C5E.toInt(), 0xFFFF7A9E.toInt(), 0xFFFFB4C4.toInt()),
-        listOf(VfxLayer.CHARGE, VfxLayer.GLOW, VfxLayer.SHOCKWAVE), 26, -20, false),
+        listOf(VfxLayer.CHARGE, VfxLayer.GLOW, VfxLayer.SHIELD, VfxLayer.SHOCKWAVE), 26, -20, false),
     8 to HeroVfxSpec( // Captain America — perisai: shockwave + spark biru/merah
         intArrayOf(0xFF4C7DFF.toInt(), 0xFFFF5A5A.toInt(), 0xFFFFFFFF.toInt()),
-        listOf(VfxLayer.SHOCKWAVE, VfxLayer.IMPACT, VfxLayer.SPARK), 20, -8, false),
+        listOf(VfxLayer.SHIELD, VfxLayer.SHOCKWAVE, VfxLayer.IMPACT, VfxLayer.SPARK), 20, -8, false),
     9 to HeroVfxSpec( // Thor — petir biru-putih
         intArrayOf(0xFF7AB8FF.toInt(), 0xFFFFFFFF.toInt(), 0xFF3C6EFF.toInt()),
         listOf(VfxLayer.LIGHTNING, VfxLayer.IMPACT, VfxLayer.SPARK), 28, -6, false),
@@ -395,7 +395,7 @@ private fun spawnHeroVfx(
     states: List<CharacterAnimState>,
     index: Int,
     type: AnimType,
-    spawnCounter: Int,
+    spawnCounter: Int = 0,
 ) {
     val def = characters.getOrNull(index) ?: return
     val state = states.getOrNull(index) ?: return
@@ -553,6 +553,8 @@ fun AvengersCinematicScreen(
         // -------------------- Scene 3: Tony Stark's sacrifice --------------------
         val tony = states[ironManIdx]
         tony.play(AnimType.ULTIMATE, force = true)
+        // Hero-specific VFX: Iron Man — energi armor / snap
+        spawnHeroVfx(particleSystem, characters, states, ironManIdx, AnimType.ULTIMATE)
         val snapEffect = createSnapEffect()
         particleSystem.spawn(
             snapEffect,
