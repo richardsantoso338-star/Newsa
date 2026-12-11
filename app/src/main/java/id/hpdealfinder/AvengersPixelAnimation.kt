@@ -510,12 +510,15 @@ fun AvengersCinematicScreen(
             originY = characters[drStrangeIdx].anchor.y.toFloat(),
             quality = "HIGH"
         )
+        // Hero-specific VFX: Doctor Strange — mandala sihir
+        spawnHeroVfx(particleSystem, characters, states, drStrangeIdx, AnimType.ULTIMATE)
         delay(1800)
 
         repeat(12) { i ->
             val idx = Random.nextInt(characters.size)
             val charState = states[idx]
             charState.play(AnimType.ATTACK, force = true)
+            spawnHeroVfx(particleSystem, characters, states, idx, AnimType.ATTACK)
             particleSystem.spawn(
                 timeStoneEffect,
                 originX = characters[idx].anchor.x.toFloat(),
@@ -533,6 +536,7 @@ fun AvengersCinematicScreen(
 
         // -------------------- Scene 2: One finger gesture --------------------
         drStrange.play(AnimType.SPECIAL, force = true)
+        spawnHeroVfx(particleSystem, characters, states, drStrangeIdx, AnimType.SPECIAL)
         particleSystem.spawn(
             timeStoneEffect,
             originX = characters[drStrangeIdx].anchor.x.toFloat() + 20,
